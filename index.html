@@ -1,326 +1,61 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Calcola quanto consumano i tuoi elettrodomestici, scopri come leggere le etichette energetiche e quanto spendi in bolletta.">
-  <meta name="theme-color" content="#101b2d">
-  <title>WattCost – Quanto consumano i tuoi elettrodomestici?</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
 
-  <header class="site-header">
-    <a class="logo" href="#">
-      <span class="logo-icon">W</span>
-      WattCost
-    </a>
+<!-- NUOVA GUIDA AI CONSUMI -->
+<section class="energy-guide-section" id="energy-guide">
 
-    <nav class="navigation">
-      <a href="#calculator">Calcolatore</a>
-      <a href="#how-it-works">Come funziona</a>
-      <a href="#energy-guide">Guida ai consumi</a>
-      <a href="#tools">Strumenti</a>
-    </nav>
+  <div class="section-heading">
+    <span class="eyebrow">GUIDA AI CONSUMI</span>
+    <h2>Scopri quanto consuma il tuo elettrodomestico</h2>
+    <p>Tutto quello che devi sapere per conoscere i consumi di casa.</p>
+  </div>
 
-    <a class="header-button" href="#calculator">Calcola ora</a>
-  </header>
+  <div class="guide-grid">
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">ENERGIA PIÙ CONSAPEVOLE. BOLLETTE PIÙ CHIARE.</span>
-        <h1>Scopri quanto ti costano <span>davvero</span> i tuoi elettrodomestici.</h1>
-        <p>
-          Calcola il consumo elettrico dei tuoi apparecchi
-          e scopri quanto incidono sulla tua bolletta.
-        </p>
-        <a class="primary-button" href="#calculator">
-          Calcola i tuoi consumi <span>→</span>
-        </a>
-        <div class="hero-note">
-          <span>✓</span> Gratis
-          <span>✓</span> Nessuna registrazione
-        </div>
+    <article class="guide-card">
+      <span class="guide-icon">🏷️</span>
+      <h3>Etichetta energetica</h3>
+      <p>Dove trovare i dati.</p>
+    </article>
+
+    <article class="guide-card">
+      <span class="guide-icon">⚡</span>
+      <h3>Consumo in kWh</h3>
+      <p>Come interpretare i valori.</p>
+    </article>
+
+    <article class="guide-card">
+      <span class="guide-icon">🔎</span>
+      <h3>Marca e modello</h3>
+      <p>Come identificare l'apparecchio.</p>
+    </article>
+
+    <article class="guide-card">
+      <span class="guide-icon">🧮</span>
+      <h3>Calcolo dei costi</h3>
+      <p>Quanto spendi in bolletta.</p>
+    </article>
+
+  </div>
+
+  <div class="guide-example">
+    <div class="guide-example-content">
+      <span class="eyebrow">ESEMPIO PRATICO</span>
+      <h3>Quanto consuma una lavatrice?</h3>
+      <div class="guide-calculation">
+        <strong>55 kWh</strong>
+        <span>Consumo per 100 cicli, nell'esempio.</span>
       </div>
-
-      <div class="hero-card">
-        <div class="hero-card-top">
-          <span class="hero-card-icon">⚡</span>
-          <span class="live-label">STIMA DEI CONSUMI</span>
-        </div>
-        <p class="hero-card-title">I tuoi consumi, finalmente chiari.</p>
-        <div class="hero-stat">
-          <span>Consumo elettrico</span>
-          <strong>120 <small>kWh</small></strong>
-        </div>
-        <div class="hero-stat">
-          <span>Costo mensile stimato</span>
-          <strong class="green-text">36,00 €</strong>
-        </div>
-        <div class="hero-progress">
-          <span></span>
-        </div>
-        <p class="hero-card-footer">Esempio illustrativo · Non sono dati reali</p>
+      <div class="guide-cycle">
+        <span>Consumo per ciclo</span>
+        <strong>0,55 kWh</strong>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="calculator-section" id="calculator">
-      <div class="section-heading">
-        <span class="eyebrow">CALCOLATORE GRATUITO</span>
-        <h2>Calcola il costo dei tuoi elettrodomestici</h2>
-        <p>Inserisci pochi dati e scopri quanto ti costa utilizzare un apparecchio.</p>
-      </div>
+  <div class="model-search-intro">
+    <h3>Non trovi i dati del tuo elettrodomestico?</h3>
+    <p>Presto potrai cercare il modello o scansionare la sua etichetta direttamente con WattCost.</p>
+    <span class="coming-soon-label">FUNZIONE IN ARRIVO</span>
+  </div>
 
-      <div class="calculator-card">
-        <div class="calculator-form">
-          <div class="form-group">
-            <label for="appliance">Seleziona un elettrodomestico</label>
-            <select id="appliance">
-              <option value="washing">Lavatrice</option>
-              <option value="dishwasher">Lavastoviglie</option>
-              <option value="dryer">Asciugatrice</option>
-              <option value="fridge">Frigorifero</option>
-              <option value="oven">Forno elettrico</option>
-              <option value="tv">Televisore</option>
-              <option value="computer">Computer fisso</option>
-              <option value="aircon">Condizionatore</option>
-              <option value="custom">Altro elettrodomestico</option>
-            </select>
-          </div>
-
-          <div id="cycle-fields">
-            <div class="form-group">
-              <label for="energy-per-cycle">Consumo per ciclo (kWh)</label>
-              <input type="number" id="energy-per-cycle" min="0" step="0.01" value="0.8">
-              <small>Controlla l'etichetta energetica o le specifiche del produttore.</small>
-            </div>
-
-            <div class="form-group">
-              <label for="cycles-per-week">Utilizzi alla settimana</label>
-              <input type="number" id="cycles-per-week" min="0" step="1" value="4">
-            </div>
-          </div>
-
-          <div id="power-fields" class="hidden">
-            <div class="form-group">
-              <label for="power">Potenza assorbita (Watt)</label>
-              <input type="number" id="power" min="0" step="1" value="100">
-            </div>
-
-            <div class="form-group">
-              <label for="hours-per-day">Ore di utilizzo al giorno</label>
-              <input type="number" id="hours-per-day" min="0" step="0.1" value="5">
-            </div>
-
-            <div class="form-group">
-              <label for="days-per-week">Giorni di utilizzo alla settimana</label>
-              <input type="number" id="days-per-week" min="0" max="7" step="1" value="7">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="electricity-price">Costo dell'energia elettrica (€/kWh)</label>
-            <input type="number" id="electricity-price" min="0" step="0.001" value="0.30">
-            <small>Inserisci il prezzo che paghi per ogni kWh.</small>
-          </div>
-
-          <button type="button" class="calculate-button" id="calculate">
-            Calcola i miei consumi <span>→</span>
-          </button>
-          <p class="error-message" id="error-message" role="alert"></p>
-        </div>
-
-        <div class="results-panel" aria-live="polite">
-          <span class="result-label">IL TUO COSTO STIMATO</span>
-          <h3 id="monthly-cost">4,16 €</h3>
-          <p class="result-description">Costo mensile stimato</p>
-
-          <div class="result-divider"></div>
-
-          <div class="result-row">
-            <span>Costo giornaliero</span>
-            <strong id="daily-cost">0,14 €</strong>
-          </div>
-          <div class="result-row">
-            <span>Costo settimanale</span>
-            <strong id="weekly-cost">0,96 €</strong>
-          </div>
-          <div class="result-row">
-            <span>Costo annuale</span>
-            <strong id="yearly-cost">49,92 €</strong>
-          </div>
-          <div class="result-divider"></div>
-          <div class="result-row consumption-row">
-            <span>Consumo mensile</span>
-            <strong id="monthly-consumption">13,87 kWh</strong>
-          </div>
-          <p class="result-disclaimer">
-            I risultati sono stime basate sui dati inseriti.
-            I consumi effettivi possono variare in base all'utilizzo
-            e all'efficienza dell'elettrodomestico.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="how-section" id="how-it-works">
-      <div class="section-heading">
-        <span class="eyebrow">SEMPLICE E TRASPARENTE</span>
-        <h2>Come funziona?</h2>
-        <p>Scoprire i tuoi consumi richiede solo tre passaggi.</p>
-      </div>
-
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-number">01</span>
-          <div class="step-icon">🏠</div>
-          <h3>Scegli l'elettrodomestico</h3>
-          <p>Seleziona l'apparecchio di cui vuoi conoscere i consumi.</p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-number">02</span>
-          <div class="step-icon">⚙️</div>
-          <h3>Inserisci i dati</h3>
-          <p>Indica il consumo e quanto spesso utilizzi l'apparecchio.</p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-number">03</span>
-          <div class="step-icon">📊</div>
-          <h3>Scopri quanto spendi</h3>
-          <p>Visualizza il costo giornaliero, mensile e annuale.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- NUOVA GUIDA AI CONSUMI -->
-    <section class="energy-guide-section" id="energy-guide">
-      <div class="section-heading">
-        <span class="eyebrow">IMPARA A LEGGERE I CONSUMI</span>
-        <h2>Come scoprire quanto consuma il tuo elettrodomestico?</h2>
-        <p>
-          Non sai quale valore inserire nel calcolatore?
-          Ecco dove trovare le informazioni necessarie.
-        </p>
-      </div>
-
-      <div class="guide-grid">
-        <article class="guide-card">
-          <span class="guide-icon">🏷️</span>
-          <h3>1. Cerca l'etichetta energetica</h3>
-          <p>
-            La trovi generalmente sulla parte frontale o interna
-            dell'elettrodomestico. Riporta la classe energetica
-            e alcuni dati utili per conoscere i consumi.
-          </p>
-        </article>
-
-        <article class="guide-card">
-          <span class="guide-icon">⚡</span>
-          <h3>2. Individua il consumo in kWh</h3>
-          <p>
-            Il kWh è l'unità di misura dell'energia elettrica.
-            Sulle etichette delle lavatrici e lavastoviglie
-            puoi trovare il consumo espresso in kWh per 100 cicli.
-          </p>
-        </article>
-
-        <article class="guide-card">
-          <span class="guide-icon">🔎</span>
-          <h3>3. Trova marca e modello</h3>
-          <p>
-            Se non trovi l'etichetta energetica, cerca la targhetta
-            identificativa dell'apparecchio. Di solito riporta
-            marca, codice modello e altre informazioni tecniche.
-          </p>
-        </article>
-
-        <article class="guide-card">
-          <span class="guide-icon">🧮</span>
-          <h3>4. Calcola il costo</h3>
-          <p>
-            Moltiplica l'energia consumata per il prezzo che paghi
-            per ogni kWh. Inserisci i valori nel nostro calcolatore
-            per ottenere una stima della spesa.
-          </p>
-        </article>
-      </div>
-
-      <div class="guide-example">
-        <div class="guide-example-content">
-          <span class="eyebrow">UN ESEMPIO PRATICO</span>
-          <h3>Quanto consuma una lavatrice?</h3>
-          <p>
-            Immaginiamo che l'etichetta energetica indichi
-            un consumo di 55 kWh ogni 100 cicli.
-          </p>
-          <p>
-            Per conoscere il consumo medio per ciclo,
-            basta dividere 55 per 100.
-          </p>
-          <div class="guide-calculation">
-            <strong>55 ÷ 100 = 0,55 kWh</strong>
-            <span>Consumo indicativo per ciclo</span>
-          </div>
-          <p>
-            Se utilizzi la lavatrice 4 volte alla settimana,
-            puoi inserire 0,55 kWh e 4 utilizzi nel calcolatore.
-          </p>
-        </div>
-      </div>
-
-      <div class="guide-note">
-        <strong>Attenzione:</strong>
-        la classe energetica da sola non indica il consumo esatto.
-        Per ottenere una stima attendibile, utilizza il valore in kWh
-        riportato sull'etichetta o nella scheda tecnica del modello.
-        I consumi reali possono variare in base al programma,
-        alla temperatura e alle modalità di utilizzo.
-      </div>
-
-      <div class="model-search-intro">
-        <span class="guide-icon">🔍</span>
-        <h3>Non riesci a trovare i dati del tuo elettrodomestico?</h3>
-        <p>
-          Stiamo lavorando a una funzione che permetterà di cercare
-          un apparecchio tramite marca e modello e recuperare
-          automaticamente le informazioni energetiche disponibili.
-        </p>
-        <span class="coming-soon-label">RICERCA AUTOMATICA IN ARRIVO</span>
-      </div>
-    </section>
-    <!-- FINE NUOVA GUIDA -->
-
-    <section class="tools-section" id="tools">
-      <div class="tools-content">
-        <span class="eyebrow">IN ARRIVO</span>
-        <h2>Rendi la tua casa più efficiente.</h2>
-        <p>
-          Scopri strumenti e prodotti utili per monitorare
-          e comprendere meglio i consumi elettrici domestici.
-        </p>
-        <div class="tool-placeholder">
-          <span>⚡</span>
-          <div>
-            <strong>Strumenti per il monitoraggio energetico</strong>
-            <small>Guide e consigli sui prodotti in arrivo.</small>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <a class="logo footer-logo" href="#">
-      <span class="logo-icon">W</span>
-      WattCost
-    </a>
-    <p>Conosci i tuoi consumi. Fai scelte più consapevoli.</p>
-    <p class="copyright">© 2026 WattCost. Tutti i diritti riservati.</p>
-  </footer>
-
-</body>
-</html>
+</section>
+<!-- FINE NUOVA GUIDA -->
